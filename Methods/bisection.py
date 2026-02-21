@@ -1,3 +1,4 @@
+#Referring Formula to this website https://x-engineer.org/bisection-method/
 def bisection(function, leftBound, rightBound, Tolerance, Iterations):
     
     result_value = []
