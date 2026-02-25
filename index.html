@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerical Methods Solver</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Numerical Methods Solver</h1>
+            <p>Root-finding algorithms for mathematical equations</p>
+        </header>
+
+        <nav class="method-tabs">
+            <button class="tab-btn active" data-method="bisection">Bisection Method</button>
+            <button class="tab-btn" data-method="regulaFalsi">Regula Falsi Method</button>
+        </nav>
+
+        <main class="content">
+            <!-- Bisection Method Section -->
+            <section id="bisection" class="method-section active">
+                <div class="form-container">
+                    <h2>Bisection Method</h2>
+                    <form id="bisectionForm" class="input-form">
+                        <div class="form-group">
+                            <label for="bisection-function">Function f(x):</label>
+                            <input 
+                                type="text" 
+                                id="bisection-function" 
+                                placeholder="e.g. x^3 - 5*x + 1" 
+                                value="x - 5"
+                                required
+                            >
+                            <small>Use: +, -, *, /, ^ (power), sin, cos, tan, sqrt, exp, log</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bisection-leftBound">Left Bound (a):</label>
+                                <input 
+                                    type="number" 
+                                    id="bisection-leftBound" 
+                                    step="0.01" 
+                                    value="0"
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="bisection-rightBound">Right Bound (b):</label>
+                                <input 
+                                    type="number" 
+                                    id="bisection-rightBound" 
+                                    step="0.01" 
+                                    value="11"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bisection-tolerance">Tolerance:</label>
+                                <input 
+                                    type="number" 
+                                    id="bisection-tolerance" 
+                                    step="0.0001" 
+                                    value="0.01"
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="bisection-iterations">Max Iterations:</label>
+                                <input 
+                                    type="number" 
+                                    id="bisection-iterations" 
+                                    min="1" 
+                                    value="10"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Solve</button>
+                    </form>
+                </div>
+
+                <div class="results-container" id="bisection-results" style="display: none;">
+                    <h3>Results</h3>
+                    <div class="result-stats">
+                        <div class="stat-box">
+                            <span class="stat-label">Root:</span>
+                            <span class="stat-value" id="bisection-root">-</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">f(Root):</span>
+                            <span class="stat-value" id="bisection-function-value">-</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Iterations:</span>
+                            <span class="stat-value" id="bisection-iteration-count">-</span>
+                        </div>
+                    </div>
+
+                    <div id="bisection-graph" class="graph-container"></div>
+
+                    <div class="table-container">
+                        <table class="results-table" id="bisection-table">
+                            <thead>
+                                <tr>
+                                    <th>Iteration</th>
+                                    <th>a</th>
+                                    <th>b</th>
+                                    <th>c (midpoint)</th>
+                                    <th>f(a)</th>
+                                    <th>f(b)</th>
+                                    <th>f(c)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bisection-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Regula Falsi Method Section -->
+            <section id="regulaFalsi" class="method-section">
+                <div class="form-container">
+                    <h2>Regula Falsi (False Position) Method</h2>
+                    <form id="regulaFalsiForm" class="input-form">
+                        <div class="form-group">
+                            <label for="regulaFalsi-function">Function f(x):</label>
+                            <input 
+                                type="text" 
+                                id="regulaFalsi-function" 
+                                placeholder="e.g. x^3 - 5*x + 1"
+                                value="x^3 - x - 2"
+                                required
+                            >
+                            <small>Use: +, -, *, /, ^ (power), sin, cos, tan, sqrt, exp, log</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="regulaFalsi-a">Point a:</label>
+                                <input 
+                                    type="number" 
+                                    id="regulaFalsi-a" 
+                                    step="0.01" 
+                                    value="1"
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="regulaFalsi-b">Point b:</label>
+                                <input 
+                                    type="number" 
+                                    id="regulaFalsi-b" 
+                                    step="0.01" 
+                                    value="2"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regulaFalsi-iterations">Iterations:</label>
+                            <input 
+                                type="number" 
+                                id="regulaFalsi-iterations" 
+                                min="1" 
+                                value="5"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Solve</button>
+                    </form>
+                </div>
+
+                <div class="results-container" id="regulaFalsi-results" style="display: none;">
+                    <h3>Results</h3>
+                    <div class="result-stats">
+                        <div class="stat-box">
+                            <span class="stat-label">Root:</span>
+                            <span class="stat-value" id="regulaFalsi-root">-</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">f(Root):</span>
+                            <span class="stat-value" id="regulaFalsi-function-value">-</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Iterations:</span>
+                            <span class="stat-value" id="regulaFalsi-iteration-count">-</span>
+                        </div>
+                    </div>
+
+                    <div id="regulaFalsi-graph" class="graph-container"></div>
+
+                    <div class="table-container">
+                        <table class="results-table" id="regulaFalsi-table">
+                            <thead>
+                                <tr>
+                                    <th>Iteration</th>
+                                    <th>a</th>
+                                    <th>b</th>
+                                    <th>c (false pos)</th>
+                                    <th>f(a)</th>
+                                    <th>f(b)</th>
+                                    <th>f(c)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="regulaFalsi-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Numerical Methods Solver | Root-finding algorithms using Python & JavaScript</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="static/js/main.js"></script>
+    <script src="static/js/bisection.js"></script>
+    <script src="static/js/regulaFalsi.js"></script>
+</body>
+</html>
